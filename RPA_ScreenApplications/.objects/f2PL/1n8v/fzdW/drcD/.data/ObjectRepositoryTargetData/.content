@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="wIC6h4bE4kWWTqnk4UcjXw" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" DesignTimeRectangle="557, 414, 223, 38" DesignTimeScaleFactor="1" ElementType="DropDown" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl autocomplete='off' tag='FORM' matching:autocomplete='fuzzy' fuzzylevel:autocomplete='0.0' /&gt;&lt;webctrl id='job-type' tag='SELECT' type='' class='' aaname='Employment type' matching:id='fuzzy' fuzzylevel:id='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="db0d299e-032e-4e20-ac3e-36f3eb10f768" ScopeSelectorArgument="&lt;html app='chrome.exe' title='*Publish job posting (demo)*' url='http://localhost:8010/index.html*' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive">
+      <TargetAnchorable.Anchors>
+        <scg:List x:TypeArguments="ITarget" Capacity="1">
+          <Target DesignTimeRectangle="557, 391, 223, 19" ElementType="Text" FuzzySelectorArgument="&lt;webctrl tag='LABEL' aaname='Employment type' type='' class='' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' check:text='Employment type' /&gt;" Guid="c03666d8-5b4a-4db5-8ca6-0912601bdabe" SearchSteps="FuzzySelector" />
+        </scg:List>
+      </TargetAnchorable.Anchors>
+      <imageRef attrName="InformativeScreenshot" originalValue="f84c2fb29eb49a4dc4d2713c290e4f4c.jpg" xmlns="">0X5hb1ukKLUSxz5ExHluP3Q</imageRef>
+    </TargetAnchorable>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

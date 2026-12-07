@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Muster GmbH Careers - Publish job posting (demo)</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <span class="logo">Muster GmbH Careers</span>
+    <span class="tag">demo for an RPA exercise</span>
+    <nav>
+      <a href="index.html" class="active" id="nav-jobboard">Job board</a>
+      <a href="ats.html" id="nav-ats">Applicant tracking</a>
+    </nav>
+  </header>
+
+  <main class="grid">
+    <section>
+      <div class="card">
+        <h2>Publish a new job posting</h2>
+        <form id="posting-form" autocomplete="off">
+          <label for="job-title">Job title</label>
+          <input type="text" id="job-title" name="title" placeholder="e.g. Junior Data Analyst (m/f/d)">
+
+          <div class="row">
+            <div>
+              <label for="job-department">Department</label>
+              <input type="text" id="job-department" name="department">
+            </div>
+            <div>
+              <label for="job-location">Location</label>
+              <input type="text" id="job-location" name="location">
+            </div>
+            <div>
+              <label for="job-type">Employment type</label>
+              <select id="job-type" name="employmentType">
+                <option value="">Please select</option>
+                <option>Full-time</option>
+                <option>Part-time</option>
+                <option>Working student</option>
+                <option>Internship</option>
+              </select>
+            </div>
+          </div>
+
+          <label for="job-description">Description</label>
+          <textarea id="job-description" name="description"></textarea>
+
+          <div class="actions">
+            <button type="submit" id="publish-btn">Publish posting</button>
+          </div>
+        </form>
+        <div id="publish-status"></div>
+      </div>
+
+      <div class="card">
+        <h2>Published postings</h2>
+        <table id="postings-table">
+          <thead>
+            <tr><th>Posting ID</th><th>Title</th><th>Department</th><th>Location</th><th>Type</th><th>Published</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <aside>
+      <div class="card">
+        <h3>Activity log</h3>
+        <ul id="activity-log"></ul>
+      </div>
+      <div class="card">
+        <h3>Demo controls</h3>
+        <p class="muted">Restores all postings and applications to their initial state.</p>
+        <button type="button" class="secondary" id="reset-demo">Reset demo data</button>
+      </div>
+    </aside>
+  </main>
+
+  <footer>Fictitious company and data. Built for a university RPA exercise.</footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    let state = Ats.load();
+    const form = document.getElementById("posting-form");
+    const statusBox = document.getElementById("publish-status");
+
+    function renderPostings() {
+      const tbody = document.querySelector("#postings-table tbody");
+      tbody.innerHTML = state.postings.length
+        ? state.postings.map((p) => `<tr>
+            <td>${p.id}</td><td>${Ats.escapeHtml(p.title)}</td><td>${Ats.escapeHtml(p.department)}</td>
+            <td>${Ats.escapeHtml(p.location)}</td><td>${Ats.escapeHtml(p.employmentType)}</td><td>${p.published}</td>
+          </tr>`).join("")
+        : '<tr><td colspan="6" class="muted">No posting published yet.</td></tr>';
+      Ats.renderLog(state);
+    }
+
+    form.addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries());
+      if (!data.title.trim()) {
+        statusBox.innerHTML = '<p class="result" style="background:var(--bad-bg);color:var(--bad)" id="publish-error">Please enter a job title.</p>';
+        return;
+      }
+      // Remove an old confirmation first, so the robot never reads a stale posting ID.
+      statusBox.innerHTML = '<p class="loading">Publishing ...</p>';
+      document.getElementById("publish-btn").disabled = true;
+
+      setTimeout(() => {
+        state = Ats.load();
+        const id = `JP-2026-${String(state.nextPostingNo).padStart(4, "0")}`;
+        state.nextPostingNo += 1;
+        state.postings.unshift({ id, ...data, published: new Date().toISOString().slice(0, 10) });
+        Ats.addLog(state, `Posting ${id} published: ${data.title}`);
+        Ats.save(state);
+
+        statusBox.innerHTML = `<div class="result" id="publish-result">
+            Job posting published. Posting ID: <strong id="posting-id">${id}</strong><br>
+            <a href="ats.html" id="open-ats">Open applicant tracking</a>
+          </div>`;
+        document.getElementById("publish-btn").disabled = false;
+        form.reset();
+        renderPostings();
+        Ats.toast(`Posting ${id} published`);
+      }, 800);
+    });
+
+    document.getElementById("reset-demo").addEventListener("click", () => {
+      state = Ats.reset();
+      statusBox.innerHTML = "";
+      renderPostings();
+      Ats.toast("Demo data reset");
+    });
+
+    renderPostings();
+  </script>
+</body>
+</html>

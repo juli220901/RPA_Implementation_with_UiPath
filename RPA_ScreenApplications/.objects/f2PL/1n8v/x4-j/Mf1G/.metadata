@@ -1,0 +1,13 @@
+﻿{
+  "Name": "TABLE applications-table",
+  "Type": "Element",
+  "Id": "Mf1G2kuDYUmhnZShLa6QFw",
+  "Reference": "2GGmFCaoX0W15o0Od5QTqg/Mf1G2kuDYUmhnZShLa6QFw",
+  "ParentRef": "2GGmFCaoX0W15o0Od5QTqg/x4-j5Z7xLEygOTG4eUR6Sg",
+  "Created": "2026-12-07T11:39:50.891853Z",
+  "Updated": "2026-12-07T11:39:50.891853Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationNext.Activities, Version=26.10.4.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.9.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

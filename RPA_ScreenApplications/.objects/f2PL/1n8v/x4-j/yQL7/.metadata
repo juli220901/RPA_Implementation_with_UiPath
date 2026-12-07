@@ -1,0 +1,15 @@
+﻿{
+  "Name": "Search Input",
+  "Description": "Text box for application ID, name or email in the Search application card",
+  "Type": "Element",
+  "TaxonomyType": "Input",
+  "Id": "yQL7symCDk6HqmTJkZdMdg",
+  "Reference": "2GGmFCaoX0W15o0Od5QTqg/yQL7symCDk6HqmTJkZdMdg",
+  "ParentRef": "2GGmFCaoX0W15o0Od5QTqg/x4-j5Z7xLEygOTG4eUR6Sg",
+  "Created": "2026-12-07T09:50:19.277514Z",
+  "Updated": "2026-12-07T09:50:19.277514Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationNext.Activities, Version=26.10.4.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

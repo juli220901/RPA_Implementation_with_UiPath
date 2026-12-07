@@ -1,0 +1,15 @@
+﻿{
+  "Name": "Employment Type Dropdown",
+  "Description": "Employment type dropdown in the publish posting form",
+  "Type": "Element",
+  "TaxonomyType": "Dropdown",
+  "Id": "drcDCQdoEEGJm_NKPlVmOA",
+  "Reference": "2GGmFCaoX0W15o0Od5QTqg/drcDCQdoEEGJm_NKPlVmOA",
+  "ParentRef": "2GGmFCaoX0W15o0Od5QTqg/fzdW640BfUOSH_dFsH44lQ",
+  "Created": "2026-12-07T09:52:25.228095Z",
+  "Updated": "2026-12-07T09:52:25.228095Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationNext.Activities, Version=26.10.4.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

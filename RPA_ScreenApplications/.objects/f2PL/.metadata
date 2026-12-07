@@ -1,0 +1,13 @@
+﻿{
+  "Name": "Muster GmbH Recruiting Demo",
+  "Description": "Local mock job board and applicant tracking system at localhost:8010, used for the RPA exercise",
+  "Type": "App",
+  "Id": "f2PLm28ggE-Lv-BrV_TkCg",
+  "Reference": "2GGmFCaoX0W15o0Od5QTqg/f2PLm28ggE-Lv-BrV_TkCg",
+  "Created": "2026-12-07T09:49:54.636797Z",
+  "Updated": "2026-12-07T09:49:54.636797Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationNext.Activities, Version=26.10.4.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

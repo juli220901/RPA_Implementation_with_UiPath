@@ -1,0 +1,195 @@
+<Activity mc:Ignorable="sap2010" x:Class="PublishPosting" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:String))" />
+    <x:Property Name="out_PostingId" Type="OutArgument(x:String)" />
+  </x:Members>
+  <sap2010:ExpressionActivityEditor.ExpressionActivityEditor>C#</sap2010:ExpressionActivityEditor.ExpressionActivityEditor>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Text</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.CSharp</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Publish Posting" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use Browser: Job Board" HealingAgentBehavior="Job" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" OpenMode="IfNotOpen" ScopeGuid="b63a70c9-9866-44f0-b0ce-526c429327be" Version="V2">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do" sap2010:WorkflowViewState.IdRef="Sequence_2">
+            <Sequence.Variables>
+              <Variable x:TypeArguments="x:String" Name="postingId" />
+            </Sequence.Variables>
+            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type job title" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap2010:WorkflowViewState.IdRef="NTypeInto_1" Version="V5">
+              <uix:NTypeInto.Target>
+                <uix:TargetAnchorable ContentHash="SrGDtLiefEW_0Smjdy---g" DesignTimeRectangle="85, 339, 695, 40" ElementType="InputBox" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl id='posting-form' tag='FORM' matching:id='fuzzy' fuzzylevel:id='0.0' /&gt;&lt;webctrl id='job-title' tag='INPUT' type='text' class='' placeholder='e.g. Junior Data Analyst (m/f/d)' aaname='Job title' matching:id='fuzzy' fuzzylevel:id='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="e1ed4e6d-73f3-4cea-a2e0-3c8bcb8acdf6" InformativeScreenshot="0ec41f194e638d81f94b1b03b9a843d7.jpg" Reference="2GGmFCaoX0W15o0Od5QTqg/Clr9POhebEii0uZtSxotzA" ScopeSelectorArgument="&lt;html app='chrome.exe' title='*Publish job posting (demo)*' url='http://localhost:8010/index.html*' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive">
+                  <uix:TargetAnchorable.Anchors>
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                      <uix:Target DesignTimeRectangle="85, 316, 695, 19" ElementType="Text" FuzzySelectorArgument="&lt;webctrl tag='LABEL' type='' class='' aaname='Job title' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:text='Job title' /&gt;" Guid="f6a911ff-2178-466b-be9a-9cadbab35825" SearchSteps="FuzzySelector" />
+                    </scg:List>
+                  </uix:TargetAnchorable.Anchors>
+                </uix:TargetAnchorable>
+              </uix:NTypeInto.Target>
+              <uix:NTypeInto.Text>
+                <InArgument x:TypeArguments="x:String">
+                  <CSharpValue x:TypeArguments="x:String">in_Config["JobTitle"]</CSharpValue>
+                </InArgument>
+              </uix:NTypeInto.Text>
+            </uix:NTypeInto>
+            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type department" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap2010:WorkflowViewState.IdRef="NTypeInto_2" Version="V5">
+              <uix:NTypeInto.Target>
+                <uix:TargetAnchorable ContentHash="XHIoSPcvlEafOiGxLhoE0A" DesignTimeRectangle="85, 414, 224, 39" ElementType="InputBox" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl autocomplete='off' tag='FORM' matching:autocomplete='fuzzy' fuzzylevel:autocomplete='0.0' /&gt;&lt;webctrl id='job-department' tag='INPUT' type='text' class='' aaname='Department' matching:id='fuzzy' fuzzylevel:id='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="e2990b9e-3a3b-4884-9bd4-fbae377c265f" InformativeScreenshot="af67ccd954f3247b9b4a36ed399024d3.jpg" Reference="2GGmFCaoX0W15o0Od5QTqg/_eYVPJxyu0aC2KMOlQd8rg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='*Publish job posting (demo)*' url='http://localhost:8010/index.html*' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive">
+                  <uix:TargetAnchorable.Anchors>
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                      <uix:Target DesignTimeRectangle="85, 391, 224, 19" ElementType="Text" FuzzySelectorArgument="&lt;webctrl tag='LABEL' aaname='Department' type='' class='' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' check:text='Department' /&gt;" Guid="ce1fd373-53aa-416c-80e3-8c243d7110f6" SearchSteps="FuzzySelector" />
+                    </scg:List>
+                  </uix:TargetAnchorable.Anchors>
+                </uix:TargetAnchorable>
+              </uix:NTypeInto.Target>
+              <uix:NTypeInto.Text>
+                <InArgument x:TypeArguments="x:String">
+                  <CSharpValue x:TypeArguments="x:String">in_Config["Department"]</CSharpValue>
+                </InArgument>
+              </uix:NTypeInto.Text>
+            </uix:NTypeInto>
+            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type location" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap2010:WorkflowViewState.IdRef="NTypeInto_3" Version="V5">
+              <uix:NTypeInto.Target>
+                <uix:TargetAnchorable ContentHash="mudEDqjO2UORysnD3ranOg" DesignTimeRectangle="321, 414, 224, 39" ElementType="InputBox" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl autocomplete='off' tag='FORM' matching:autocomplete='fuzzy' fuzzylevel:autocomplete='0.0' /&gt;&lt;webctrl id='job-location' tag='INPUT' type='text' class='' aaname='Location' matching:id='fuzzy' fuzzylevel:id='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="396d6cee-48a3-46a9-8251-b5650ecfdeca" InformativeScreenshot="c1f82e4894e701646ba7335aabf8d0cb.jpg" Reference="2GGmFCaoX0W15o0Od5QTqg/sJIK6JwfkkutCOQwmoq5Fw" ScopeSelectorArgument="&lt;html app='chrome.exe' title='*Publish job posting (demo)*' url='http://localhost:8010/index.html*' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive">
+                  <uix:TargetAnchorable.Anchors>
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                      <uix:Target DesignTimeRectangle="321, 391, 224, 19" ElementType="Text" FuzzySelectorArgument="&lt;webctrl tag='LABEL' aaname='Location' type='' class='' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' check:text='Location' /&gt;" Guid="c46ac151-7bbb-4373-aae2-c6df1713d14a" SearchSteps="FuzzySelector" />
+                    </scg:List>
+                  </uix:TargetAnchorable.Anchors>
+                </uix:TargetAnchorable>
+              </uix:NTypeInto.Target>
+              <uix:NTypeInto.Text>
+                <InArgument x:TypeArguments="x:String">
+                  <CSharpValue x:TypeArguments="x:String">in_Config["Location"]</CSharpValue>
+                </InArgument>
+              </uix:NTypeInto.Text>
+            </uix:NTypeInto>
+            <uix:NSelectItem DisplayName="Select employment type" HealingAgentBehavior="SameAsCard" sap2010:WorkflowViewState.IdRef="NSelectItem_1" Version="V5">
+              <uix:NSelectItem.Item>
+                <InArgument x:TypeArguments="x:String">
+                  <CSharpValue x:TypeArguments="x:String">in_Config["EmploymentType"]</CSharpValue>
+                </InArgument>
+              </uix:NSelectItem.Item>
+              <uix:NSelectItem.Target>
+                <uix:TargetAnchorable ContentHash="wIC6h4bE4kWWTqnk4UcjXw" DesignTimeRectangle="557, 414, 223, 38" ElementType="DropDown" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl autocomplete='off' tag='FORM' matching:autocomplete='fuzzy' fuzzylevel:autocomplete='0.0' /&gt;&lt;webctrl id='job-type' tag='SELECT' type='' class='' aaname='Employment type' matching:id='fuzzy' fuzzylevel:id='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="db0d299e-032e-4e20-ac3e-36f3eb10f768" InformativeScreenshot="f84c2fb29eb49a4dc4d2713c290e4f4c.jpg" Reference="2GGmFCaoX0W15o0Od5QTqg/drcDCQdoEEGJm_NKPlVmOA" ScopeSelectorArgument="&lt;html app='chrome.exe' title='*Publish job posting (demo)*' url='http://localhost:8010/index.html*' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive">
+                  <uix:TargetAnchorable.Anchors>
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                      <uix:Target DesignTimeRectangle="557, 391, 223, 19" ElementType="Text" FuzzySelectorArgument="&lt;webctrl tag='LABEL' aaname='Employment type' type='' class='' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' check:text='Employment type' /&gt;" Guid="c03666d8-5b4a-4db5-8ca6-0912601bdabe" SearchSteps="FuzzySelector" />
+                    </scg:List>
+                  </uix:TargetAnchorable.Anchors>
+                </uix:TargetAnchorable>
+              </uix:NSelectItem.Target>
+            </uix:NSelectItem>
+            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type job description" EmptyFieldMode="MultiLine" HealingAgentBehavior="SameAsCard" sap2010:WorkflowViewState.IdRef="NTypeInto_4" Version="V5">
+              <uix:NTypeInto.Target>
+                <uix:TargetAnchorable ContentHash="Ypp_Il7OlECNQnMNzTEmrg" DesignTimeRectangle="85, 488, 695, 110" ElementType="InputBox" ElementVisibilityArgument="Interactive" FuzzySelectorArgument="&lt;webctrl id='posting-form' tag='FORM' matching:id='fuzzy' fuzzylevel:id='0.0' /&gt;&lt;webctrl id='job-description' tag='TEXTAREA' type='' class='' aaname='Description' matching:id='fuzzy' fuzzylevel:id='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;" Guid="a991903a-82c1-42d3-af8e-7419f12f9a2c" InformativeScreenshot="7593c604f48b3054d424114975f0e982.jpg" Reference="2GGmFCaoX0W15o0Od5QTqg/7QH366BelkaSlG8JSBXIAw" ScopeSelectorArgument="&lt;html app='chrome.exe' title='*Publish job posting (demo)*' url='http://localhost:8010/index.html*' /&gt;" SearchSteps="FuzzySelector" Version="V6" WaitForReadyArgument="Interactive">
+                  <uix:TargetAnchorable.Anchors>
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                      <uix:Target DesignTimeRectangle="85, 465, 695, 19" ElementType="Text" FuzzySelectorArgument="&lt;webctrl tag='LABEL' aaname='Description' type='' class='' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' check:text='Description' /&gt;" Guid="cd344591-2031-46ef-a59e-f706f3801814" SearchSteps="FuzzySelector" />
+                    </scg:List>
+                  </uix:TargetAnchorable.Anchors>
+                </uix:TargetAnchorable>
+              </uix:NTypeInto.Target>
+              <uix:NTypeInto.Text>
+                <InArgument x:TypeArguments="x:String">
+                  <CSharpValue x:TypeArguments="x:String">in_Config["JobDescription"]</CSharpValue>
+                </InArgument>
+              </uix:NTypeInto.Text>
+            </uix:NTypeInto>
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click Publish posting" HealingAgentBehavior="SameAsCard" sap2010:WorkflowViewState.IdRef="NClick_1" KeyModifiers="None" MouseButton="Left" Version="V5">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable ContentHash="d4M4EixrJEW2DQ5bNgAkVw" DesignTimeRectangle="85, 620, 145, 40" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='publish-btn' tag='BUTTON' /&gt;" Guid="009cc396-9c08-4efc-8398-df07889640a7" InformativeScreenshot="ac7edf2a1623e5d4ecc83010e9371725.jpg" Reference="2GGmFCaoX0W15o0Od5QTqg/1GDXTVtF0Umyrr_0TvY95w" ScopeSelectorArgument="&lt;html app='chrome.exe' title='*Publish job posting (demo)*' url='http://localhost:8010/index.html*' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+              </uix:NClick.Target>
+            </uix:NClick>
+            <uix:NGetText DisplayName="Get posting ID" HealingAgentBehavior="SameAsCard" sap2010:WorkflowViewState.IdRef="NGetText_1" Version="V5">
+              <uix:NGetText.Target>
+                <uix:TargetAnchorable ContentHash="sXmX23x6OkK2--MrDT8DyQ" DesignTimeRectangle="337, 690, 121, 20" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='posting-id' tag='STRONG' /&gt;" Guid="be74eab9-82c5-4243-b243-c2f805fab0b1" InformativeScreenshot="4806e97f14fdb10ed1035e80203fc489.jpg" Reference="2GGmFCaoX0W15o0Od5QTqg/O4iV2Bio9k-mhEPaa24-5w" ScopeSelectorArgument="&lt;html app='chrome.exe' title='*Publish job posting (demo)*' url='http://localhost:8010/index.html*' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+              </uix:NGetText.Target>
+              <uix:NGetText.TextString>
+                <OutArgument x:TypeArguments="x:String">
+                  <CSharpReference x:TypeArguments="x:String">postingId</CSharpReference>
+                </OutArgument>
+              </uix:NGetText.TextString>
+            </uix:NGetText>
+            <If DisplayName="If posting ID is empty" sap2010:WorkflowViewState.IdRef="If_1">
+              <If.Condition>
+                <InArgument x:TypeArguments="x:Boolean">
+                  <CSharpValue x:TypeArguments="x:Boolean">string.IsNullOrWhiteSpace(postingId)</CSharpValue>
+                </InArgument>
+              </If.Condition>
+              <If.Then>
+                <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                  <Throw DisplayName="Throw posting not published" sap2010:WorkflowViewState.IdRef="Throw_1">
+                    <InArgument x:TypeArguments="s:Exception">
+                      <CSharpValue x:TypeArguments="s:Exception">new Exception("Job posting could not be published")</CSharpValue>
+                    </InArgument>
+                  </Throw>
+                </Sequence>
+              </If.Then>
+            </If>
+            <Assign DisplayName="Return posting ID" sap2010:WorkflowViewState.IdRef="Assign_1">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">
+                  <CSharpReference x:TypeArguments="x:String">out_PostingId</CSharpReference>
+                </OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">
+                  <CSharpValue x:TypeArguments="x:String">postingId.Trim()</CSharpValue>
+                </InArgument>
+              </Assign.Value>
+            </Assign>
+            <ui:LogMessage DisplayName="Log posting published" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info">
+              <ui:LogMessage.Message>
+                <InArgument x:TypeArguments="x:Object">
+                  <CSharpValue x:TypeArguments="x:Object">"Job posting published with ID " + postingId.Trim()</CSharpValue>
+                </InArgument>
+              </ui:LogMessage.Message>
+            </ui:LogMessage>
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click Open applicant tracking" HealingAgentBehavior="SameAsCard" sap2010:WorkflowViewState.IdRef="NClick_2" KeyModifiers="None" MouseButton="Left" Version="V5">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable ContentHash="dSCEyyiDsU2We5vsMdiOxA" DesignTimeRectangle="99, 713, 164, 18" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='open-ats' tag='A' /&gt;" Guid="4cf51cc4-99cf-4c8a-b80b-955fe0788509" InformativeScreenshot="180c81579b92dfbea3f38cf1526a0641.jpg" Reference="2GGmFCaoX0W15o0Od5QTqg/TuyZHW9JEkal3ZBeCXJ_dQ" ScopeSelectorArgument="&lt;html app='chrome.exe' title='*Publish job posting (demo)*' url='http://localhost:8010/index.html*' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+              </uix:NClick.Target>
+            </uix:NClick>
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="0, 0, 0, 0" BrowserType="Chrome" ContentHash="xBR4gAYfuESTXamdKMN61A" InformativeScreenshot="a7f28db9e0258398b6b40dcbb6260f3c.jpg" Reference="2GGmFCaoX0W15o0Od5QTqg/fzdW640BfUOSH_dFsH44lQ" Selector="&lt;html app='chrome.exe' title='*Publish job posting (demo)*' url='http://localhost:8010/index.html*' /&gt;" Url="http://localhost:8010/index.html" Version="V3" />
+      </uix:NApplicationCard.TargetApp>
+    </uix:NApplicationCard>
+  </Sequence>
+</Activity>

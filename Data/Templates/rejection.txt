@@ -1,0 +1,15 @@
+To: {Email}
+Subject: Your application {ApplicationID} - {JobTitle}
+
+Dear {Name},
+
+thank you for your interest in the position {JobTitle}. Unfortunately, your application does not meet the following requirement(s) of this position:
+
+{Reason}
+
+We wish you all the best for your future career.
+
+Kind regards
+HR Team, Muster GmbH
+
+(generated automatically by the screening robot on {Date}; checked by HR before sending)

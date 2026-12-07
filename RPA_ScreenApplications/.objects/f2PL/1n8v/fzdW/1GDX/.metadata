@@ -1,0 +1,15 @@
+﻿{
+  "Name": "Publish Posting Button",
+  "Description": "Publish posting button below the job description",
+  "Type": "Element",
+  "TaxonomyType": "Button",
+  "Id": "1GDXTVtF0Umyrr_0TvY95w",
+  "Reference": "2GGmFCaoX0W15o0Od5QTqg/1GDXTVtF0Umyrr_0TvY95w",
+  "ParentRef": "2GGmFCaoX0W15o0Od5QTqg/fzdW640BfUOSH_dFsH44lQ",
+  "Created": "2026-12-07T09:52:25.250138Z",
+  "Updated": "2026-12-07T09:52:25.250138Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationNext.Activities, Version=26.10.4.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

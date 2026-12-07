@@ -1,0 +1,19 @@
+docs/
+
+# robot output (created by every run)
+Output/
+# CVs are copied here by scripts/reset_demo.sh from Data/Archive/Applications
+Data/Input/Applications/*
+!Data/Input/Applications/.gitkeep
+
+# --- UiPath local files ---
+.local/
+**/.local/
+RPA_ScreenApplications/.tmh/
+
+
+# --- OS / editor ---
+.DS_Store
+__pycache__/
+*.pyc
+~$*

@@ -1,0 +1,15 @@
+﻿{
+  "Name": "Description Input",
+  "Description": "Multi-line job description text area in the publish posting form",
+  "Type": "Element",
+  "TaxonomyType": "Input",
+  "Id": "7QH366BelkaSlG8JSBXIAw",
+  "Reference": "2GGmFCaoX0W15o0Od5QTqg/7QH366BelkaSlG8JSBXIAw",
+  "ParentRef": "2GGmFCaoX0W15o0Od5QTqg/fzdW640BfUOSH_dFsH44lQ",
+  "Created": "2026-12-07T09:52:25.235381Z",
+  "Updated": "2026-12-07T09:52:25.235381Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationNext.Activities, Version=26.10.4.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

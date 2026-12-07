@@ -1,0 +1,13 @@
+﻿{
+  "Name": "Extract applications table (configure in Studio)",
+  "Type": "Element",
+  "Id": "z535Ox1eMUaPFb0Ss6M-FQ",
+  "Reference": "2GGmFCaoX0W15o0Od5QTqg/z535Ox1eMUaPFb0Ss6M-FQ",
+  "ParentRef": "2GGmFCaoX0W15o0Od5QTqg/x4-j5Z7xLEygOTG4eUR6Sg",
+  "Created": "2026-12-07T10:05:10.171869Z",
+  "Updated": "2026-12-07T10:05:10.171869Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationNext.Activities, Version=26.10.4.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.9.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

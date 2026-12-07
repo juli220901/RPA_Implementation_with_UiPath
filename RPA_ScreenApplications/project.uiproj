@@ -1,0 +1,6 @@
+{
+  "Name": "RPA_ScreenApplications",
+  "ProjectType": "Process",
+  "Description": "Leerer Prozess",
+  "MainFile": "Main.xaml"
+}

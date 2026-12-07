@@ -1,0 +1,11 @@
+To: {Email}
+Subject: Your application {ApplicationID} - {JobTitle}
+
+Dear {Name},
+
+thank you for your application as {JobTitle}. Your profile matches our requirements and has been forwarded to the hiring department. We will contact you about the next steps within 5 working days.
+
+Kind regards
+HR Team, Muster GmbH
+
+(generated automatically by the screening robot on {Date})

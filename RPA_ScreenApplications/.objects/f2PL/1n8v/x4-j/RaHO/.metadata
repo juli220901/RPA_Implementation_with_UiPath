@@ -1,0 +1,15 @@
+﻿{
+  "Name": "Job Board Link",
+  "Description": "Navigation link to the job board page in the top header",
+  "Type": "Element",
+  "TaxonomyType": "Label",
+  "Id": "RaHOE0lEVU23Z-NvPwFQhA",
+  "Reference": "2GGmFCaoX0W15o0Od5QTqg/RaHOE0lEVU23Z-NvPwFQhA",
+  "ParentRef": "2GGmFCaoX0W15o0Od5QTqg/x4-j5Z7xLEygOTG4eUR6Sg",
+  "Created": "2026-12-07T09:50:19.305597Z",
+  "Updated": "2026-12-07T09:50:19.305597Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationNext.Activities, Version=26.10.4.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

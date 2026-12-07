@@ -1,0 +1,15 @@
+﻿{
+  "Name": "Decision Note Input",
+  "Description": "Decision note text box below the applicant detail list",
+  "Type": "Element",
+  "TaxonomyType": "Input",
+  "Id": "xePqrx-KWkC6EMSJiIZIcg",
+  "Reference": "2GGmFCaoX0W15o0Od5QTqg/xePqrx-KWkC6EMSJiIZIcg",
+  "ParentRef": "2GGmFCaoX0W15o0Od5QTqg/x4-j5Z7xLEygOTG4eUR6Sg",
+  "Created": "2026-12-07T09:51:05.382578Z",
+  "Updated": "2026-12-07T09:51:05.382578Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationNext.Activities, Version=26.10.4.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

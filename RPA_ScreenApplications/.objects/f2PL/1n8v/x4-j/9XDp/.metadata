@@ -1,0 +1,15 @@
+﻿{
+  "Name": "Reject Button",
+  "Description": "Red Reject button below the decision note",
+  "Type": "Element",
+  "TaxonomyType": "Button",
+  "Id": "9XDpiKhbwkegdVtbuAUjuA",
+  "Reference": "2GGmFCaoX0W15o0Od5QTqg/9XDpiKhbwkegdVtbuAUjuA",
+  "ParentRef": "2GGmFCaoX0W15o0Od5QTqg/x4-j5Z7xLEygOTG4eUR6Sg",
+  "Created": "2026-12-07T09:51:05.400769Z",
+  "Updated": "2026-12-07T09:51:05.400769Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationNext.Activities, Version=26.10.4.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

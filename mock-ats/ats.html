@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Muster GmbH ATS - Applications (demo)</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <span class="logo">Muster GmbH ATS</span>
+    <span class="tag">demo for an RPA exercise</span>
+    <nav>
+      <a href="index.html" id="nav-jobboard">Job board</a>
+      <a href="ats.html" class="active" id="nav-ats">Applicant tracking</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="card">
+      <h2 id="current-posting">Applications</h2>
+      <p class="muted" id="current-posting-info"></p>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="n" id="count-new">0</div><div class="l">New</div></div>
+      <div class="stat"><div class="n" id="count-shortlisted">0</div><div class="l">Shortlisted</div></div>
+      <div class="stat"><div class="n" id="count-rejected">0</div><div class="l">Rejected</div></div>
+      <div class="stat"><div class="n" id="count-duplicate">0</div><div class="l">Duplicate</div></div>
+    </div>
+
+    <div class="grid">
+      <section>
+        <div class="card">
+          <h2>Search application</h2>
+          <form class="search" id="search-form" autocomplete="off">
+            <input type="text" id="search-input" placeholder="Application ID, name or email">
+            <button type="submit" id="search-btn">Search</button>
+          </form>
+          <div id="search-result"></div>
+        </div>
+
+        <div class="card">
+          <h2>All applications</h2>
+          <table id="applications-table">
+            <thead>
+              <tr><th>Application ID</th><th>Name</th><th>Applied on</th><th>Source</th><th>Status</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <aside>
+        <div class="card">
+          <h3>Activity log</h3>
+          <ul id="activity-log"></ul>
+        </div>
+        <div class="card">
+          <h3>Demo controls</h3>
+          <p class="muted">Restores all postings and applications to their initial state.</p>
+          <button type="button" class="secondary" id="reset-demo">Reset demo data</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>Fictitious company and data. Built for a university RPA exercise.</footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    let state = Ats.load();
+    const resultBox = document.getElementById("search-result");
+    const E = Ats.escapeHtml;
+
+    function renderHeader() {
+      const p = state.postings[0];
+      document.getElementById("current-posting").textContent = p
+        ? `Applications for ${p.title}`
+        : `Applications for ${window.SEED_JOB.title}`;
+      document.getElementById("current-posting-info").textContent = p
+        ? `Posting ${p.id} | ${p.department} | ${p.location} | published ${p.published}`
+        : "No posting has been published on the job board yet.";
+    }
+
+    function renderStats() {
+      const c = (s) => state.applications.filter((a) => a.status === s).length;
+      document.getElementById("count-new").textContent = c("New");
+      document.getElementById("count-shortlisted").textContent = c("Shortlisted");
+      document.getElementById("count-rejected").textContent = c("Rejected");
+      document.getElementById("count-duplicate").textContent = c("Duplicate");
+    }
+
+    function renderTable(flashId) {
+      const tbody = document.querySelector("#applications-table tbody");
+      tbody.innerHTML = state.applications.map((a) => `
+        <tr data-app-id="${a.id}" class="${a.id === flashId ? "flash" : ""}">
+          <td>${a.id}</td><td>${E(a.name)}</td><td>${a.appliedOn}</td><td>${a.source}</td>
+          <td><span class="badge ${a.status}">${a.status}</span></td>
+        </tr>`).join("");
+    }
+
+    function renderAll(flashId) {
+      renderHeader();
+      renderStats();
+      renderTable(flashId);
+      Ats.renderLog(state);
+    }
+
+    function renderDetail(a) {
+      const done = a.status !== "New";
+      resultBox.innerHTML = `
+        <div id="applicant-detail" data-app-id="${a.id}" style="margin-top:16px">
+          <dl class="detail">
+            <dt>Application ID</dt><dd id="detail-id">${a.id}</dd>
+            <dt>Name</dt><dd id="detail-name">${E(a.name)}</dd>
+            <dt>Email</dt><dd id="detail-email">${E(a.email)}</dd>
+            <dt>Source</dt><dd id="detail-source">${a.source}</dd>
+            <dt>Applied on</dt><dd id="detail-applied">${a.appliedOn}</dd>
+            <dt>Available from</dt><dd id="detail-available">${a.availableFrom}</dd>
+            <dt>Salary expectation</dt><dd id="detail-salary">${a.salaryExpectation}</dd>
+            <dt>CV file</dt><dd id="detail-cv">${E(a.cvFile)}</dd>
+            <dt>Status</dt><dd><span class="badge ${a.status}" id="detail-status">${a.status}</span></dd>
+            ${a.note ? `<dt>Note</dt><dd id="detail-note">${E(a.note)}</dd>` : ""}
+          </dl>
+          <label for="decision-note">Decision note</label>
+          <input type="text" id="decision-note" placeholder="Reason / comment" ${done ? "disabled" : ""}>
+          <div class="actions">
+            <button type="button" class="ok" id="btn-shortlist" ${done ? "disabled" : ""}>Shortlist</button>
+            <button type="button" class="bad" id="btn-reject" ${done ? "disabled" : ""}>Reject</button>
+            <button type="button" class="warn" id="btn-duplicate" ${done ? "disabled" : ""}>Mark as duplicate</button>
+          </div>
+        </div>`;
+
+      const decide = (status) => {
+        state = Ats.load();
+        const app = state.applications.find((x) => x.id === a.id);
+        app.status = status;
+        app.note = document.getElementById("decision-note").value.trim();
+        Ats.addLog(state, `${app.id} (${app.name}) set to ${status}${app.note ? ": " + app.note : ""}`);
+        Ats.save(state);
+        renderAll(app.id);
+        renderDetail(app);
+        Ats.toast(`${app.id} marked as ${status}`);
+      };
+      document.getElementById("btn-shortlist").onclick = () => decide("Shortlisted");
+      document.getElementById("btn-reject").onclick = () => decide("Rejected");
+      document.getElementById("btn-duplicate").onclick = () => decide("Duplicate");
+    }
+
+    document.getElementById("search-form").addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      const q = document.getElementById("search-input").value.trim().toLowerCase();
+      // Clear the previous result immediately, so the robot never reads stale data.
+      resultBox.innerHTML = '<p class="loading">Searching ...</p>';
+      setTimeout(() => {
+        state = Ats.load();
+        const hits = q
+          ? state.applications.filter((a) =>
+              [a.id, a.name, a.email].some((v) => v.toLowerCase().includes(q)))
+          : [];
+        if (hits.length === 1) {
+          renderDetail(hits[0]);
+        } else if (hits.length > 1) {
+          resultBox.innerHTML = `<p id="search-multiple">${hits.length} applications found:</p>
+            <ul>${hits.map((h) => `<li><a href="#" data-open="${h.id}">${h.id}</a> ${E(h.name)} (${h.source})</li>`).join("")}</ul>`;
+          resultBox.querySelectorAll("[data-open]").forEach((link) => {
+            link.onclick = (e) => {
+              e.preventDefault();
+              renderDetail(state.applications.find((x) => x.id === link.dataset.open));
+            };
+          });
+        } else {
+          resultBox.innerHTML = '<p id="no-result" class="muted" style="margin-top:12px">No application found.</p>';
+        }
+      }, 500);
+    });
+
+    document.getElementById("reset-demo").addEventListener("click", () => {
+      state = Ats.reset();
+      resultBox.innerHTML = "";
+      renderAll();
+      Ats.toast("Demo data reset");
+    });
+
+    // Keep the view in sync if the job board is used in another tab.
+    window.addEventListener("storage", () => { state = Ats.load(); renderAll(); });
+
+    renderAll();
+  </script>
+</body>
+</html>
